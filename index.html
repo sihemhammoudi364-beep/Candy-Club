@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nectar — Pittsburgh's Mobile Swedish Candy Cart</title>
+<meta name="description" content="nectar is a mobile Swedish candy cart traveling around Pittsburgh, PA. Catch the cart, join the Candy Club, or order online.">
+<meta name="theme-color" content="#F2A088">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<div class="frame">
+<div class="page">
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav__group nav__group--left" aria-label="Primary left">
+      <a href="#products">Skip the Cart</a>
+      <a href="#events">Book an Event</a>
+    </nav>
+
+    <a href="#top" class="nav__logo">nectar</a>
+
+    <nav class="nav__group nav__group--right" aria-label="Primary right">
+      <a href="#club">Candy Club</a>
+      <a href="#products">Buy Candy</a>
+    </nav>
+
+    <a href="#products" class="nav__cart" aria-label="Cart, 0 items">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>
+        <path d="M1.5 2h3l2.6 12.4a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L22 6H5.2"/>
+      </svg>
+      <span class="nav__count" data-cart-count hidden>0</span>
+    </a>
+  </header>
+
+  <!-- ============ MOBILE DRAWER ============ -->
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__panel">
+      <p class="drawer__eyebrow">Menu</p>
+      <nav aria-label="Mobile">
+        <a href="#top">Today&rsquo;s Stop</a>
+        <a href="#schedule">This Week</a>
+        <a href="#products">Buy Candy</a>
+        <a href="#club">Candy Club</a>
+        <a href="#story">Our Story</a>
+        <a href="#events">Book an Event</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="drawer__foot">
+        <a href="mailto:hello@nectarcandy.com">hello@nectarcandy.com</a>
+        <a href="tel:+14125558547">(412) 555-8547</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <!-- floating candy garnish -->
+    <div class="floaties" aria-hidden="true">
+      <svg class="fl fl--1" data-depth="22" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="#F26D6D"/><circle cx="30" cy="30" r="11" fill="#FFD34E"/></svg>
+      <svg class="fl fl--2" data-depth="-34" viewBox="0 0 70 40"><rect x="2" y="8" width="66" height="24" rx="12" fill="#B6D94C"/><path d="M18 12v16M35 12v16M52 12v16" stroke="#F4ECDF" stroke-width="3"/></svg>
+      <svg class="fl fl--3" data-depth="46" viewBox="0 0 50 50"><path d="M25 4l5.5 12.5L44 18l-9.5 9.8L37 42l-12-6.6L13 42l2.5-14.2L6 18l13.5-1.5z" fill="#E668A0"/></svg>
+      <svg class="fl fl--4" data-depth="-20" viewBox="0 0 60 60"><circle cx="30" cy="30" r="20" fill="#7EC4E8"/><circle cx="30" cy="30" r="9" fill="#FBF6EF"/></svg>
+      <svg class="fl fl--5" data-depth="30" viewBox="0 0 64 44"><rect x="3" y="6" width="58" height="32" rx="10" fill="#FFD34E"/><rect x="12" y="14" width="40" height="16" rx="8" fill="#F79C4C"/></svg>
+    </div>
+
+    <div class="hero__col hero__col--text">
+      <p class="label label--pink" data-anim data-delay="0">Catch us if you candy!</p>
+
+      <div class="hero__headline">
+        <h1 class="display-serif">
+          <span class="line" data-anim data-delay="1">Where to Find</span>
+          <span class="line" data-anim data-delay="2">Us Today</span>
+        </h1>
+        <svg class="doodle-arrow" data-anim data-delay="4" viewBox="0 0 120 70" fill="none" aria-hidden="true">
+          <path class="arrow-stroke" d="M4 12c26 34 62 44 104 30" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path class="arrow-head" d="M92 55c8-4 14-8 16-13M108 42c1 7 2 11 0 15" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="today-card" data-anim data-delay="3">
+        <span class="today-card__live"><i></i> Cart is out now</span>
+        <p class="today-card__when">Today, Mon 3 &middot; 11am&ndash;4pm</p>
+        <p class="today-card__where">Farmer&rsquo;s Daughter</p>
+        <p class="today-card__addr">123 Main St, Northside,<br>Pittsburgh, PA 15045</p>
+        <a href="#schedule" class="today-card__link">See the whole week &rarr;</a>
+      </div>
+    </div>
+
+    <div class="hero__col hero__col--map" data-anim data-delay="2">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="sealpath" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
+          <text font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" letter-spacing="3.2" fill="#6E1D2B">
+            <textPath href="#sealpath" startOffset="0">SWEDISH CANDY &middot; PITTSBURGH PA &middot; SINCE 2021 &middot; </textPath>
+          </text>
+        </svg>
+        <span class="seal__mid">pick<br>&amp; mix</span>
+      </div>
+
+      <div class="map">
+        <svg viewBox="0 0 420 300" role="img" aria-label="Map of Pittsburgh with the candy cart's stops this week">
+          <rect width="420" height="300" fill="#EDE6D8"/>
+          <path d="M-10 214 C 70 200, 118 186, 168 168 L 200 158 L 232 176 C 286 206, 340 214, 430 208 L 430 310 L -10 310 Z" fill="#CFE0DC"/>
+          <path d="M200 158 L 232 176 L 214 300 L 176 300 Z" fill="#CFE0DC"/>
+          <g stroke="#DCD2C0" stroke-width="1.5" fill="none">
+            <path d="M0 40h420M0 76h420M0 112h420M0 148h300M0 184h230"/>
+            <path d="M42 0v215M96 0v205M150 0v192M204 0v160M258 0v146M312 0v128M366 0v122"/>
+          </g>
+          <g stroke="#F7F2E7" stroke-width="7" stroke-linecap="round" fill="none">
+            <path d="M0 94h420"/><path d="M150 0v300"/>
+            <path d="M0 12 C 120 60, 240 40, 420 132"/>
+            <path d="M258 0 L 300 130 L 420 176"/>
+          </g>
+          <g stroke="#E3D9C6" stroke-width="1" fill="none">
+            <path d="M0 90.5h420M0 97.5h420M146.5 0v300M153.5 0v300"/>
+          </g>
+          <rect x="300" y="24" width="72" height="46" rx="6" fill="#D8E2CE"/>
+          <rect x="30" y="128" width="58" height="40" rx="6" fill="#D8E2CE"/>
+          <!-- dashed route between stops -->
+          <path class="route" d="M118 220 C 150 190, 168 168, 185 156 C 220 130, 240 110, 265 99" stroke="#E668A0" stroke-width="2.5" stroke-dasharray="7 7" fill="none" opacity=".55"/>
+          <text x="16" y="248" font-family="DM Sans, sans-serif" font-size="11" letter-spacing="1.6" fill="#A99C86">PITTSBURGH</text>
+          <text x="316" y="86" font-family="DM Sans, sans-serif" font-size="8.5" letter-spacing="1.1" fill="#B3A793">MAIN ST</text>
+        </svg>
+
+        <button class="pin pin--active" style="left:44%;top:52%" aria-label="Farmer's Daughter, today 11am to 4pm">
+          <span class="pin__body"></span><span class="pin__label">Farmer&rsquo;s Daughter</span>
+        </button>
+        <button class="pin" style="left:63%;top:33%" aria-label="Bloomfield Saturday Market">
+          <span class="pin__body"></span><span class="pin__label">Bloomfield Market</span>
+        </button>
+        <button class="pin" style="left:28%;top:73%" aria-label="South Side Works">
+          <span class="pin__body"></span><span class="pin__label">South Side Works</span>
+        </button>
+      </div>
+    </div>
+
+    <a href="#schedule" class="scroll-cue" aria-label="Scroll to this week's schedule">
+      <span>Scroll</span>
+      <svg viewBox="0 0 12 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 1v19M1 15l5 5 5-5"/></svg>
+    </a>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee marquee--wine" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Free shipping over $35</span><b>✳</b>
+      <span>New: sour cherry skulls</span><b>✳</b>
+      <span>Cart restocks every Tuesday</span><b>✳</b>
+      <span>Pick &amp; mix by the bag</span><b>✳</b>
+      <span>Free shipping over $35</span><b>✳</b>
+      <span>New: sour cherry skulls</span><b>✳</b>
+      <span>Cart restocks every Tuesday</span><b>✳</b>
+      <span>Pick &amp; mix by the bag</span><b>✳</b>
+    </div>
+  </div>
+
+  <!-- ============ THIS WEEK ============ -->
+  <section class="week" id="schedule">
+    <div class="scallop" aria-hidden="true"></div>
+
+    <div class="week__inner">
+      <p class="label label--cream" data-anim>Where to catch the cart</p>
+      <h2 class="display-serif week__title" data-anim data-delay="1">This Week</h2>
+
+      <div class="sched" data-anim data-delay="2">
+        <div class="sched__scroller">
+          <table class="sched__table">
+            <caption class="sr-only">Weekly candy cart schedule</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sched__day">Mon</span><span class="sched__date">3</span></th>
+                <th scope="col"><span class="sched__day">Tue</span><span class="sched__date">4</span></th>
+                <th scope="col"><span class="sched__day">Wed</span><span class="sched__date">5</span></th>
+                <th scope="col"><span class="sched__day">Thu</span><span class="sched__date">6</span></th>
+                <th scope="col"><span class="sched__day">Fri</span><span class="sched__date">7</span></th>
+                <th scope="col"><span class="sched__day">Sat</span><span class="sched__date">8</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="sched__icons">
+                <td><span class="sr-only">Closed</span></td>
+                <td><svg viewBox="0 0 40 40" class="ic"><rect x="11" y="9" width="18" height="24" rx="3" fill="#E668A0"/><rect x="14" y="13" width="12" height="8" rx="2" fill="#FBF6EF"/><circle cx="20" cy="27" r="3" fill="#F4ECDF"/></svg></td>
+                <td><svg viewBox="0 0 40 40" class="ic"><rect x="13" y="7" width="14" height="26" rx="7" fill="#F7C9D8"/><rect x="16" y="11" width="8" height="18" rx="4" fill="#E668A0"/></svg></td>
+                <td><svg viewBox="0 0 40 40" class="ic"><path d="M20 6l4 7h-8l4-7z" fill="#E668A0"/><rect x="12" y="13" width="16" height="20" rx="3" fill="#F2A088"/><path d="M12 22h16" stroke="#FBF6EF" stroke-width="2.5"/></svg></td>
+                <td><svg viewBox="0 0 40 40" class="ic"><circle cx="20" cy="20" r="11" fill="#F7C9D8"/><circle cx="20" cy="20" r="6" fill="#E668A0"/><circle cx="20" cy="20" r="2" fill="#FBF6EF"/></svg></td>
+                <td><svg viewBox="0 0 40 40" class="ic"><rect x="14" y="6" width="12" height="28" rx="6" fill="#9BC7E4"/><path d="M14 15h12M14 24h12" stroke="#FBF6EF" stroke-width="2.5"/></svg></td>
+              </tr>
+              <tr class="sched__vendor">
+                <td class="is-closed">None</td>
+                <td>Roche Candy Vendor</td><td>Roche Candy Vendor</td><td>Roche Candy Vendor</td>
+                <td>Roche Candy Vendor</td><td>Roche Candy Vendor</td>
+              </tr>
+              <tr class="sched__time">
+                <td class="is-closed">Closed</td>
+                <td>9:00&ndash;4:00pm</td><td>9:00&ndash;4:00pm</td><td>9:00&ndash;4:00pm</td>
+                <td>9:00&ndash;4:00pm</td><td>9:00&ndash;4:00pm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <a href="#top" class="btn btn--pink sched__cta">Find Us Today</a>
+      </div>
+
+      <ul class="stats" data-anim data-delay="3">
+        <li><span class="stats__num" data-count="1247">0</span><span class="stats__cap">stops since 2021</span></li>
+        <li><span class="stats__num" data-count="38">0</span><span class="stats__cap">neighborhoods visited</span></li>
+        <li><span class="stats__num" data-count="4.7" data-dec="1">0</span><span class="stats__cap">average cart rating</span></li>
+        <li><span class="stats__num" data-count="62">0</span><span class="stats__cap">candies in rotation</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="newsletter" id="newsletter">
+    <div class="newsletter__band" data-anim>
+      <p class="newsletter__copy">Psst! Get the schedule in your inbox every week</p>
+      <form class="newsletter__form" novalidate>
+        <label class="sr-only" for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="EMAIL ADDRESS" autocomplete="email" required>
+        <button type="submit" class="btn btn--pink btn--sm">Sign Up</button>
+      </form>
+      <p class="newsletter__msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTS ============ -->
+  <section class="products" id="products">
+    <div class="gingham" aria-hidden="true"></div>
+
+    <div class="products__inner">
+      <p class="label label--pink" data-anim>Can&rsquo;t make it to the candy?</p>
+      <h2 class="display-serif products__title" data-anim data-delay="1">We&rsquo;ll Bring the Sweetness to You</h2>
+      <p class="products__sub" data-anim data-delay="2">Order online and we&rsquo;ll ship your candy right to your door&mdash;no cart-chasing needed.</p>
+
+      <ul class="grid">
+        <li class="card" data-anim data-delay="1" data-tilt>
+          <div class="card__media card__media--a">
+            <svg viewBox="0 0 200 200" role="img" aria-label="A nectar box filled with sweet Swedish candy">
+              <ellipse cx="100" cy="176" rx="58" ry="8" fill="#00000012"/>
+              <g class="pile"><circle cx="72" cy="72" r="11" fill="#F26D6D"/><circle cx="100" cy="62" r="13" fill="#FFD34E"/><circle cx="128" cy="74" r="10" fill="#7FC98A"/><rect x="82" y="80" width="20" height="12" rx="6" fill="#E668A0"/><rect x="108" y="84" width="22" height="11" rx="5.5" fill="#7EC4E8"/><circle cx="86" cy="66" r="7" fill="#F79C4C"/></g>
+              <path d="M52 88h96l-8 76a8 8 0 0 1-8 7H68a8 8 0 0 1-8-7L52 88z" fill="#FBF6EF"/>
+              <path d="M52 88h96l-3 26H55l-3-26z" fill="#F0E7D8"/>
+              <path d="M100 88v83" stroke="#E8DFCE" stroke-width="1.5"/>
+              <text x="100" y="140" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="21" fill="#E668A0">nectar</text>
+            </svg>
+            <span class="tag tag--tl">Sweet</span>
+            <button class="card__add">Add to bag</button>
+          </div>
+          <h3 class="card__name">Sweet Mix</h3>
+          <p class="card__desc">Our bag of our sweetest Swedish candies</p>
+          <p class="card__price">$12.00</p>
+        </li>
+
+        <li class="card" data-anim data-delay="2" data-tilt>
+          <div class="card__media card__media--b">
+            <svg viewBox="0 0 200 200" role="img" aria-label="A nectar box filled with sour Swedish candy">
+              <ellipse cx="100" cy="176" rx="58" ry="8" fill="#00000012"/>
+              <g class="pile"><rect x="66" y="62" width="24" height="13" rx="6.5" fill="#B6D94C" transform="rotate(-14 78 68)"/><circle cx="104" cy="60" r="12" fill="#F2E14C"/><circle cx="130" cy="74" r="10" fill="#8FD26B"/><rect x="84" y="80" width="22" height="12" rx="6" fill="#5FC08A"/><circle cx="118" cy="88" r="8" fill="#D9E86A"/><circle cx="74" cy="84" r="7" fill="#F2A088"/></g>
+              <path d="M52 88h96l-8 76a8 8 0 0 1-8 7H68a8 8 0 0 1-8-7L52 88z" fill="#FBF6EF"/>
+              <path d="M52 88h96l-3 26H55l-3-26z" fill="#F0E7D8"/>
+              <path d="M100 88v83" stroke="#E8DFCE" stroke-width="1.5"/>
+              <text x="100" y="140" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="21" fill="#E668A0">nectar</text>
+            </svg>
+            <span class="tag tag--tr">Sour</span>
+            <button class="card__add">Add to bag</button>
+          </div>
+          <h3 class="card__name">Sour Mix</h3>
+          <p class="card__desc">Our bag of our sourest Swedish candies</p>
+          <p class="card__price">$12.00</p>
+        </li>
+
+        <li class="card" data-anim data-delay="3" data-tilt>
+          <div class="card__media card__media--c">
+            <svg viewBox="0 0 200 200" role="img" aria-label="A nectar box filled with sweet and sour Swedish candy">
+              <ellipse cx="100" cy="176" rx="58" ry="8" fill="#00000012"/>
+              <g class="pile"><circle cx="74" cy="70" r="11" fill="#F26D6D"/><circle cx="102" cy="59" r="13" fill="#B6D94C"/><circle cx="130" cy="72" r="10" fill="#FFD34E"/><rect x="80" y="80" width="22" height="12" rx="6" fill="#E668A0"/><rect x="108" y="83" width="20" height="11" rx="5.5" fill="#7FC98A"/><circle cx="90" cy="90" r="6" fill="#7EC4E8"/></g>
+              <path d="M52 88h96l-8 76a8 8 0 0 1-8 7H68a8 8 0 0 1-8-7L52 88z" fill="#FBF6EF"/>
+              <path d="M52 88h96l-3 26H55l-3-26z" fill="#F0E7D8"/>
+              <path d="M100 88v83" stroke="#E8DFCE" stroke-width="1.5"/>
+              <text x="100" y="140" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="21" fill="#E668A0">nectar</text>
+            </svg>
+            <span class="tag tag--tr">Both!</span>
+            <button class="card__add">Add to bag</button>
+          </div>
+          <h3 class="card__name">Sweet &amp; Sour Mix</h3>
+          <p class="card__desc">Our bag of our sweet &amp; sour Swedish candies</p>
+          <p class="card__price">$12.00</p>
+        </li>
+
+        <li class="card" data-anim data-delay="4" data-tilt>
+          <div class="card__media card__media--d">
+            <svg viewBox="0 0 200 200" role="img" aria-label="A gingham gift bag of special edition Swedish candy">
+              <ellipse cx="100" cy="178" rx="52" ry="8" fill="#00000012"/>
+              <path d="M62 74h76l-6 92a8 8 0 0 1-8 7H76a8 8 0 0 1-8-7l-6-92z" fill="#FBF6EF"/>
+              <path d="M62 74h76l-2 24H64l-2-24z" fill="#F0E7D8"/>
+              <g class="pile"><circle cx="82" cy="66" r="10" fill="#F26D6D"/><circle cx="106" cy="58" r="12" fill="#FFD34E"/><circle cx="126" cy="70" r="9" fill="#7FC98A"/><rect x="88" y="70" width="20" height="11" rx="5.5" fill="#E668A0"/></g>
+              <text x="100" y="132" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="19" fill="#E668A0">nectar</text>
+              <path d="M78 60c0-10 6-16 14-14s10 10 8 16" stroke="#E668A0" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span class="tag tag--tl">Limited</span>
+            <button class="card__add">Add to bag</button>
+          </div>
+          <h3 class="card__name">Special Edition Mix</h3>
+          <p class="card__desc">Our bag of our seasonal Swedish candies</p>
+          <p class="card__price">$14.00</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="how" id="how">
+    <div class="how__inner">
+      <p class="label label--pink" data-anim>How the cart works</p>
+      <h2 class="display-serif how__title" data-anim data-delay="1">Three Steps to a Full Bag</h2>
+
+      <ol class="steps">
+        <li class="step" data-anim data-delay="1">
+          <span class="step__num">1</span>
+          <h3>Find the cart</h3>
+          <p>Check the map, or let the Sunday email tell you where we&rsquo;ll be parked all week.</p>
+        </li>
+        <li class="step" data-anim data-delay="2">
+          <span class="step__num">2</span>
+          <h3>Fill your bag</h3>
+          <p>Sixty-odd Swedish candies, scooped by hand. Salt liquorice sits next to the fizzy raspberries&mdash;no judgment.</p>
+        </li>
+        <li class="step" data-anim data-delay="3">
+          <span class="step__num">3</span>
+          <h3>Pay by weight</h3>
+          <p>$12 a bag, card or cash. We&rsquo;ll throw in a lonsdaleite skull if you say &ldquo;lördagsgodis.&rdquo;</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section class="story" id="story">
+    <div class="story__media" data-anim>
+      <div class="cart-art" data-parallax="-30">
+        <svg viewBox="0 0 400 340" role="img" aria-label="Illustration of the nectar candy cart with its striped awning">
+          <circle cx="200" cy="150" r="128" fill="#F7C9D8"/>
+          <g class="cart-art__cart">
+            <path d="M96 128h208l-14 34H110l-14-34z" fill="#E668A0"/>
+            <path d="M96 128h208l-14 34H110l-14-34z" fill="none"/>
+            <g>
+              <path d="M110 128l10-34h30l-4 34z" fill="#FBF6EF"/>
+              <path d="M146 128l4-34h30l-2 34z" fill="#F2A088"/>
+              <path d="M178 128l2-34h30l2 34z" fill="#FBF6EF"/>
+              <path d="M212 128l-2-34h30l4 34z" fill="#F2A088"/>
+              <path d="M246 128l-4-34h30l10 34z" fill="#FBF6EF"/>
+            </g>
+            <rect x="112" y="162" width="176" height="76" rx="6" fill="#FBF6EF"/>
+            <rect x="112" y="162" width="176" height="14" fill="#6E1D2B"/>
+            <text x="200" y="212" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="34" fill="#E668A0">nectar</text>
+            <rect x="122" y="238" width="156" height="10" rx="5" fill="#6E1D2B"/>
+            <circle cx="142" cy="266" r="17" fill="#6E1D2B"/><circle cx="142" cy="266" r="6" fill="#F7C9D8"/>
+            <circle cx="258" cy="266" r="17" fill="#6E1D2B"/><circle cx="258" cy="266" r="6" fill="#F7C9D8"/>
+            <rect x="288" y="180" width="12" height="60" rx="6" fill="#6E1D2B"/>
+          </g>
+          <g class="cart-art__jars">
+            <rect x="128" y="182" width="26" height="30" rx="4" fill="#FFD34E" opacity=".9"/>
+            <rect x="246" y="182" width="26" height="30" rx="4" fill="#7FC98A" opacity=".9"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="story__text">
+      <p class="label label--pink" data-anim>Our story</p>
+      <h2 class="display-serif story__title" data-anim data-delay="1">It Started With a Suitcase</h2>
+      <p data-anim data-delay="2">In 2021 our founder came back from six months in Malmö with a suitcase that was three-quarters candy and one-quarter clothes. Friends in Friendship kept asking for more, so the suitcase became a folding table, and the folding table became a pink cart.</p>
+      <p data-anim data-delay="3">Everything is imported from small Swedish confectioners&mdash;the fizzy raspberry boats, the salmiak fish, the strawberry skum nobody in Pittsburgh had heard of four years ago. We park somewhere different most days and sell until the jars are empty.</p>
+      <a href="#events" class="btn btn--wine" data-anim data-delay="4">Book the Cart</a>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="reviews" id="reviews">
+    <div class="scallop scallop--top" aria-hidden="true"></div>
+
+    <div class="reviews__inner">
+      <p class="label label--cream" data-anim>Word on the street</p>
+      <h2 class="display-serif reviews__title" data-anim data-delay="1">What the Regulars Say</h2>
+    </div>
+
+    <div class="rail" data-anim data-delay="2">
+      <div class="rail__track">
+        <figure class="quote">
+          <div class="stars" aria-label="5 out of 5">★★★★★</div>
+          <blockquote>I chase this cart around the city. Caught it twice in Lawrenceville last month and the fizzy raspberry boats are genuinely dangerous to have in the house.</blockquote>
+          <figcaption>Danielle W. &middot; Lawrenceville</figcaption>
+        </figure>
+
+        <figure class="quote">
+          <div class="stars" aria-label="4 out of 5">★★★★<span>★</span></div>
+          <blockquote>Ordered the Special Edition box for my sister&rsquo;s birthday. Shipping took five days, slower than I hoped, but the packaging was gorgeous and she ate the whole thing in a weekend.</blockquote>
+          <figcaption>Marcus Feeney &middot; Squirrel Hill</figcaption>
+        </figure>
+
+        <figure class="quote">
+          <div class="stars" aria-label="5 out of 5">★★★★★</div>
+          <blockquote>Best skum I&rsquo;ve had since Malmö. I did not expect that in Pittsburgh.</blockquote>
+          <figcaption>Elin Sandberg &middot; Shadyside</figcaption>
+        </figure>
+
+        <figure class="quote">
+          <div class="stars" aria-label="3 out of 5">★★★<span>★★</span></div>
+          <blockquote>Good candy, but the cart had sold out by the time I got there at 2pm on a Saturday. Go earlier than I did.</blockquote>
+          <figcaption>Tom Bielak &middot; Bloomfield</figcaption>
+        </figure>
+
+        <figure class="quote">
+          <div class="stars" aria-label="5 out of 5">★★★★★</div>
+          <blockquote>We booked them for our office party in the Strip. Twenty minutes and the jars were empty&mdash;adults were worse than the kids.</blockquote>
+          <figcaption>Priya Raghunathan &middot; Kettle &amp; Co</figcaption>
+        </figure>
+
+        <figure class="quote">
+          <div class="stars" aria-label="5 out of 5">★★★★★</div>
+          <blockquote>My kid saved allowance for three weeks for the sour mix. She rationed it for two days. Worth it.</blockquote>
+          <figcaption>Andre Whitfield &middot; Point Breeze</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CANDY CLUB ============ -->
+  <section class="club" id="club">
+    <div class="gingham" aria-hidden="true"></div>
+
+    <div class="club__inner">
+      <p class="label label--pink" data-anim>Candy Club</p>
+      <h2 class="display-serif club__title" data-anim data-delay="1">A Bag on Your Doorstep, Monthly</h2>
+      <p class="club__sub" data-anim data-delay="2">Skip a month whenever. Cancel whenever. We just like the excuse to mail people candy.</p>
+
+      <ul class="tiers">
+        <li class="tier" data-anim data-delay="1">
+          <h3>Little Bag</h3>
+          <p class="tier__price">$18<span>/mo</span></p>
+          <ul class="tier__list">
+            <li>One 200g mix, your pick</li>
+            <li>Sunday schedule email</li>
+            <li>Free shipping in PA</li>
+          </ul>
+          <button class="btn btn--outline">Join</button>
+        </li>
+
+        <li class="tier tier--best" data-anim data-delay="2">
+          <span class="tier__flag">Most joined</span>
+          <h3>Big Bag</h3>
+          <p class="tier__price">$32<span>/mo</span></p>
+          <ul class="tier__list">
+            <li>Two 200g mixes</li>
+            <li>One seasonal candy before it hits the cart</li>
+            <li>10% off everything online</li>
+            <li>Free shipping nationwide</li>
+          </ul>
+          <button class="btn btn--pink">Join</button>
+        </li>
+
+        <li class="tier" data-anim data-delay="3">
+          <h3>Whole Cart</h3>
+          <p class="tier__price">$55<span>/mo</span></p>
+          <ul class="tier__list">
+            <li>Four mixes, rotating</li>
+            <li>Early access to limited runs</li>
+            <li>A tin, twice a year</li>
+            <li>First dibs on event booking</li>
+          </ul>
+          <button class="btn btn--outline">Join</button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ EVENTS ============ -->
+  <section class="events" id="events">
+    <div class="events__card" data-anim>
+      <div class="events__text">
+        <p class="label label--cream">Weddings, offices, birthdays</p>
+        <h2 class="display-serif">Park the Cart<br>at Your Party</h2>
+        <p>We roll in with the awning, the jars, and someone to scoop. Two-hour minimum, anywhere inside Allegheny County. Booked out about six weeks ahead in summer.</p>
+        <a href="#footer" class="btn btn--pink">Check a Date</a>
+      </div>
+      <div class="events__deco" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="#F2A088" opacity=".35"/><circle cx="100" cy="100" r="58" fill="#E668A0" opacity=".4"/><circle cx="100" cy="100" r="30" fill="#F7C9D8"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq" id="faq">
+    <div class="faq__inner">
+      <p class="label label--pink" data-anim>Good questions</p>
+      <h2 class="display-serif faq__title" data-anim data-delay="1">Before You Ask</h2>
+
+      <div class="acc">
+        <div class="acc__item" data-anim data-delay="1">
+          <button class="acc__q" aria-expanded="false">Where is the cart right now?<span class="acc__ico"></span></button>
+          <div class="acc__a"><p>Top of this page shows today&rsquo;s stop, and the weekly table has the rest. If we move last-minute because of weather, it goes on Instagram first.</p></div>
+        </div>
+        <div class="acc__item" data-anim data-delay="2">
+          <button class="acc__q" aria-expanded="false">Do you ship outside Pennsylvania?<span class="acc__ico"></span></button>
+          <div class="acc__a"><p>Anywhere in the lower 48. Orders go out Tuesdays and Fridays and usually land in three to five days. Free over $35.</p></div>
+        </div>
+        <div class="acc__item" data-anim data-delay="3">
+          <button class="acc__q" aria-expanded="false">What makes Swedish candy different?<span class="acc__ico"></span></button>
+          <div class="acc__a"><p>Less sugar coating, more actual flavor, and a national obsession with salt liquorice that takes about three tries to understand. It&rsquo;s sold loose by weight, which is where our pick-and-mix comes from.</p></div>
+        </div>
+        <div class="acc__item" data-anim data-delay="4">
+          <button class="acc__q" aria-expanded="false">Anything vegan or gelatin-free?<span class="acc__ico"></span></button>
+          <div class="acc__a"><p>About a third of the jars. They&rsquo;re labeled at the cart, and you can filter for them online. The salty ones are mostly vegan; the foam ones mostly aren&rsquo;t.</p></div>
+        </div>
+        <div class="acc__item" data-anim data-delay="5">
+          <button class="acc__q" aria-expanded="false">Can I book the cart for an event?<span class="acc__ico"></span></button>
+          <div class="acc__a"><p>Yes&mdash;two-hour minimum, Allegheny County. Email us with a date and a rough headcount and we&rsquo;ll send a quote the same week.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="footer">
+    <div class="footer__top">
+      <div class="footer__brand" data-anim>
+        <span class="footer__logo">nectar</span>
+        <p class="footer__tag">Pittsburgh&rsquo;s sweetest mobile candy experience. Swedish candy, delivered with joy.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="nectar on TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16.5 3c.4 2.2 1.7 3.6 3.8 3.8v2.5c-1.4.1-2.7-.3-3.9-1v5.9c0 4.4-4.2 6.9-7.9 4.9-2.4-1.3-3.3-4.4-2.1-6.9 1-2.1 3.3-3.3 5.6-2.9v2.7c-.4-.1-.8-.2-1.2-.1-1.4.1-2.4 1.3-2.3 2.7.1 1.3 1.2 2.3 2.5 2.3 1.4 0 2.5-1.1 2.5-2.5V3h3z"/></svg></a>
+          <a href="#" aria-label="nectar on Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer__col" data-anim data-delay="1">
+        <h3>Say Hello</h3>
+        <ul>
+          <li>Pittsburgh, PA</li>
+          <li><a href="mailto:hello@nectarcandy.com">hello@nectarcandy.com</a></li>
+          <li><a href="tel:+14125558547">(412) 555-8547</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col" data-anim data-delay="2">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#club">Candy Club</a></li>
+          <li><a href="#products">Shop Candy</a></li>
+          <li><a href="#story">About Us</a></li>
+          <li><a href="#events">Event Terms</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wordmark-wrap">
+      <div class="wordmark" aria-hidden="true">nectar</div>
+    </div>
+    <p class="footer__legal">&copy; 2026 nectar candy co. made with <span>&#9825;</span> in Pittsburgh</p>
+  </footer>
+
+</div>
+</div>
+
+<!-- ============ APP TAB BAR (small screens) ============ -->
+<nav class="tabbar" aria-label="Quick navigation">
+  <a href="#top" data-tab="top" class="is-active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 8h-2.5v9h-5v-6h-3v6h-5v-9H3z"/></svg>
+    <span>Today</span>
+  </a>
+  <a href="#schedule" data-tab="schedule">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    <span>Week</span>
+  </a>
+  <a href="#products" data-tab="products" class="tabbar__hero">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <span>Shop</span>
+  </a>
+  <a href="#club" data-tab="club">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.6c0 5.8-8.5 10.9-8.5 10.9z"/></svg>
+    <span>Club</span>
+  </a>
+  <button data-tab="menu" id="tabMenu" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>More</span>
+  </button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
